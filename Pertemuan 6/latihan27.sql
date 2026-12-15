@@ -1,0 +1,12 @@
+BEGIN TRY
+ BEGIN TRANSACTION
+ -- Asumsi ProductID 1 sudah ada
+ INSERT INTO Production.Product (ProductID, Name) VALUES (1,
+'Duplicate');
+ COMMIT TRANSACTION
+END TRY
+BEGIN CATCH
+ IF @@TRANCOUNT > 0
+ ROLLBACK TRANSACTION;
+ PRINT 'Insert Gagal: ' + ERROR_MESSAGE();
+END CATCH

@@ -1,0 +1,13 @@
+DECLARE @ID INT = 1;
+WHILE @ID <= 3
+BEGIN
+ BEGIN TRY
+ IF @ID = 2 SELECT 1/0; -- Simulasi Error
+ PRINT 'Proses ID ' + CAST(@ID AS VARCHAR) + ' Sukses.';
+ END TRY
+ BEGIN CATCH
+ PRINT 'Proses ID ' + CAST(@ID AS VARCHAR) + ' Gagal: ' +
+ERROR_MESSAGE();
+END CATCH
+ SET @ID = @ID + 1;
+END
